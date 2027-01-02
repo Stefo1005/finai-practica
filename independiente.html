@@ -1,0 +1,286 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#F8F7F2"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>FinAI: práctica con ingresos que cambian</title>
+<style>
+:root{color-scheme:light;--verde:#183D30;--suave:#E8F0E9;--marfil:#F8F7F2;--ambar:#D8A84E;--ambar2:#FBF3E1;--petroleo:#263746;--borde:#dfe3df;--t2:#56635c;--barra:#3b7a61;--mal:#9b2c1f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{font-size:16px}html.simple{font-size:19px}
+body{margin:0;background:var(--marfil);color:var(--petroleo);font-family:Inter,Manrope,system-ui,"Segoe UI",sans-serif;line-height:1.45;padding-bottom:calc(6rem + env(safe-area-inset-bottom))}
+main,.cab{max-width:540px;margin:auto;padding:0 20px}
+.cab{display:flex;align-items:center;gap:8px;padding-top:20px;padding-bottom:12px}.cab h1{font-size:1.5rem;margin:0 auto 0 0;color:var(--verde);letter-spacing:-.02em}
+h2{font-size:1.125rem;margin:0;color:var(--verde)}p{margin:0}
+.t{background:#fff;border:1px solid var(--borde);border-radius:20px;padding:18px;margin-bottom:12px}
+.t.v{background:var(--verde);border-color:var(--verde);color:#fff}.t.s{background:var(--suave);border-color:var(--suave)}.t.a{background:var(--ambar2);border-color:var(--ambar)}
+.fila{display:flex;justify-content:space-between;align-items:center;gap:12px}.n{color:var(--t2);font-size:.875rem}.v .n{color:#d5e3db}#dia-d{margin-bottom:8px}#dia-n{margin-top:0}
+.g{font-size:2.25rem;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.2;margin:4px 0;color:inherit}.m{font-size:1.5rem}
+.et{font-size:.8125rem;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--suave);color:var(--verde);white-space:nowrap}.v .et{background:#2d5747;color:#fff}.a .et{background:#fff;color:#694708}
+button,input,select{font:inherit;color:inherit}
+.b{min-height:3rem;border-radius:14px;border:1px solid var(--verde);background:#fff;color:var(--verde);font-weight:600;padding:.5rem 1rem;cursor:pointer}.b.p{background:var(--verde);color:#fff}.b.i{border-color:var(--borde)}.b:disabled{opacity:.5;cursor:wait}
+.v .b{border-color:#fff}.l{background:none;border:0;padding:.6rem 0;min-height:2.75rem;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.dos .t{margin:0}.simple .dos{grid-template-columns:1fr}
+.mv{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--borde)}.mv:first-child{border:0}.mv>div{flex:1;min-width:0}.mv strong{display:block;font-weight:600;overflow-wrap:anywhere}
+.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}.mas{color:#1d6b47}
+.mv select,.mv .b{min-height:2.75rem;max-width:11rem;border:1px solid var(--borde);border-radius:10px;background:#fff;padding:4px 8px;font-size:.875rem;font-weight:500;margin-top:6px}
+.barra{padding:7px 0}.barra i{display:block;height:9px;background:var(--barra);border-radius:0 4px 4px 0;margin-top:4px;min-width:3px}
+nav{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--borde);padding-bottom:env(safe-area-inset-bottom)}nav div{max-width:540px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{min-height:4.5rem;border:0;background:none;color:var(--t2);font-size:min(.8125rem,3.5vw);padding:0;font-weight:600;cursor:pointer;display:grid;place-items:center;align-content:center;gap:3px}nav button[aria-current]{color:var(--verde)}nav button[aria-current] svg{background:var(--suave);border-radius:99px}
+svg{width:3.2rem;height:1.75rem;padding:3px 0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+dialog{border:0;border-radius:24px;padding:24px;width:min(440px,calc(100vw - 32px));max-height:88vh;color:inherit;background:#fff}dialog::backdrop{background:#183d3088}
+form{display:grid;gap:14px;margin-top:14px}label{display:grid;gap:5px;font-weight:600;font-size:.9375rem}input,form select{width:100%;min-height:3rem;border:1px solid #89958e;border-radius:12px;padding:8px 14px;background:#fff;font-size:1rem}
+input.gr{font-size:2rem;font-weight:700;min-height:4rem}.err{color:var(--mal);font-weight:600}.err:empty{display:none}
+dl{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin:14px 0}dd{margin:0}dl .tot{font-weight:700;border-top:1px solid var(--borde);padding-top:8px}
+.col{display:flex;align-items:flex-end;gap:2px;height:150px;margin-top:14px;border-bottom:1px solid var(--borde)}.col button{flex:1;min-width:0;height:100%;padding:0;border:0;background:none;display:flex;align-items:flex-end;justify-content:center;cursor:pointer}.col i{width:min(24px,72%);background:var(--barra);border-radius:4px 4px 0 0;min-height:2px}.col .pa i{background:none;border:1.5px dashed var(--barra);border-bottom:0}.col button:hover,.col [aria-pressed=true]{background:var(--suave)}
+.ejes{display:flex;gap:2px}.ejes b{font-weight:400}#yv{white-space:nowrap}.ejes span{flex:1;min-width:0;text-align:center;font-size:.75rem;color:var(--t2)}
+table{width:100%;border-collapse:collapse;font-size:.875rem}th,td{text-align:right;padding:8px 0;border-top:1px solid var(--borde);font-weight:400}th:first-child{text-align:left}thead th{color:var(--t2);border:0}summary{min-height:2.75rem;display:flex;align-items:center;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--suave);border-radius:16px;padding:4px;margin-bottom:12px}.seg button{min-height:2.75rem;border:0;border-radius:12px;background:none;font-weight:600;color:var(--t2);cursor:pointer}.seg [aria-pressed=true]{background:#fff;color:var(--verde)}
+.et.justo,.et.deuda{background:var(--ambar2);color:#694708}.et.no_alcanza,.et.deficit{background:#fbece9;color:var(--mal)}.xl{font-size:3.25rem;line-height:1.1}#fq{margin-top:16px;gap:10px}#fq label{font-size:1.0625rem}.pq{display:flex;align-items:center;gap:10px;background:#fff;color:var(--petroleo);border-radius:18px;padding:6px 6px 6px 18px;font-size:1.5rem;font-weight:700}.pq:focus-within{outline:3px solid var(--ambar)}.pq input::placeholder{color:#a9b3ad}.pq input{border:0;padding:0;flex:1;min-width:0;font-size:1.75rem;font-weight:700;outline:0;background:none}.pq .b{background:var(--ambar);border-color:var(--ambar);color:#2b2108;border-radius:14px;padding:.5rem 1.3rem;font-size:1.0625rem}
+.ch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ch button{min-height:2.75rem;border-radius:99px;border:1px solid #5f8474;background:none;color:#fff;font-weight:600;cursor:pointer}
+.re{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:14px;padding:16px;border-radius:18px;background:#fff;color:var(--petroleo)}.re>div:not(.cam){flex:1;min-width:0}.cam{flex-basis:100%}.cam h3{font-size:1.0625rem;margin:14px 0 4px}.cam h3:first-child{margin-top:0}.cam dl{margin:6px 0}.cam dd{font-weight:700;text-align:right}.cam .n{color:inherit}.cam .mk{margin-top:12px}.re strong{display:block;font-size:1.625rem;line-height:1.2;letter-spacing:-.02em}.re svg{flex:none;width:3.25rem;height:3.25rem;padding:.7rem;border-radius:99px;background:#1d6b47;color:#fff;stroke-width:3}.re.si strong{color:#1d6b47}.re.ajusta,.re.falta{background:var(--ambar2)}.re.ajusta svg,.re.falta svg{background:var(--ambar);color:#2b2108}.re.ajusta strong,.re.falta strong{color:#694708}.re.no{background:#fbece9}.re.no svg{background:var(--mal)}.re.no strong{color:var(--mal)}
+.lm{padding:12px 0;border-top:1px solid var(--borde)}.lm:first-of-type{border:0}.cerca .barra i{background:var(--ambar)}.pasado .barra i{background:var(--mal)}.pasado .num{color:var(--mal)}.lm .barra{background:none}#accion select{min-height:3rem;flex:1;min-width:0;border-radius:14px;border:1px solid var(--ambar);background:#fff;padding:4px 10px}ol{margin:12px 0;padding-left:22px}ol li{margin:8px 0}#dc>textarea{width:100%;font:.75rem monospace;border:1px solid #89958e;border-radius:12px;padding:8px}
+@media(prefers-reduced-motion:no-preference){.re{animation:s .2s ease-out}}
+.pasos+.n{margin:0 0 6px}.op{display:grid;gap:10px;margin-top:14px}.op button{display:block;width:100%;text-align:left;border:2px solid var(--borde);border-radius:16px;background:#fff;padding:14px 16px;cursor:pointer;min-height:3.5rem}.op button strong{display:block}.op button[aria-pressed=true]{border-color:var(--verde);background:var(--suave)}.op .fila{align-items:baseline}
+.pasos{display:flex;gap:6px;margin:12px 0 14px}.pasos i{flex:1;height:5px;border-radius:9px;background:var(--borde)}.pasos i.ya{background:var(--barra)}.mk{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.mk button{min-height:2.75rem;border:1px solid var(--borde);border-radius:99px;background:#fff;padding:4px 14px;font-size:.875rem;font-weight:500;cursor:pointer}.mk button[aria-pressed=true]{background:var(--suave);border-color:var(--verde);font-weight:600}
+.luz{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--borde)}.luz .et{min-width:5.2rem;text-align:center}.luz div{flex:1;min-width:0}.et.frena{background:#fbece9;color:var(--mal)}.et.cuidado{background:var(--ambar2);color:#694708}#asis p+p{margin-top:8px}#dc h2{margin-top:18px}.hu{color:transparent;background:#e3e8e3;border-radius:8px}ul{margin:8px 0;padding-left:20px}
+#msg{position:fixed;bottom:calc(5.5rem + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--petroleo);color:#fff;padding:12px 18px;border-radius:14px;width:max-content;max-width:88vw;pointer-events:none;z-index:9}#ant,#sig{min-width:3rem}.mv strong,.mv span,h2,dt,p{overflow-wrap:anywhere}
+.simple .nrm{display:none}html:not(.simple) .smp{display:none}
+@media(max-width:380px){.dos{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:s .18s ease-out}@keyframes s{from{transform:translateY(16px);opacity:0}}}
+.ps{padding-left:1.4em;margin:12px 0}.ps li{margin:8px 0}.ch2{display:flex;flex-direction:column;gap:10px;margin:12px 0}.yo,.fi{border-radius:16px;padding:12px 14px;max-width:92%;overflow-wrap:anywhere}.yo{align-self:flex-end;background:var(--verde);color:#fff}.fi{align-self:flex-start;background:#fff;border:1px solid var(--borde);width:92%}.yo{scroll-margin-top:12px}.esc{display:flex;gap:8px;margin:14px 0}.esc[hidden]{display:none}.esc input{flex:1;min-width:0;margin:0}.esc .b{width:auto;margin:0}#chs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#chs button{min-height:48px;padding:10px 14px;border-radius:14px;border:1px solid var(--borde);background:#fff;color:var(--verde);font:inherit;font-weight:600;text-align:left;cursor:pointer}.fi p{margin:0 0 8px}.fi dl{margin:8px 0}#cinta{position:sticky;top:0;z-index:5;margin:0;padding:10px 16px;background:#d8a84e;color:#1a2b22;font-weight:700;font-size:.95rem;text-align:center}#prac{max-width:640px;margin:0 auto 14px;padding:16px 18px;background:#fff8e6;border:2px solid #d8a84e;border-radius:18px;width:calc(100% - 32px)}#prac p{margin:6px 0}#prac .b{margin:10px 0;width:100%;display:block;text-align:center;text-decoration:none}
+#prac .mk button{background:#fff;padding:10px 16px;font-size:1rem}#prac pre{white-space:pre-wrap;font:inherit;font-size:.9rem}#prac textarea{width:100%;font:inherit;min-height:4.5rem;border:1px solid #89958e;border-radius:12px;padding:8px 14px}.pista{background:#fff8e6;border-left:4px solid #d8a84e;padding:8px 12px;margin:8px 0;border-radius:6px}#prac{margin-top:14px}body{padding-bottom:40px}#prac a.l{display:inline-block}#dc>.b{width:100%;margin-top:10px}#dc>.pista+.n{margin-top:6px}</style></head><body><p id="cinta">Versión de práctica. Todo es inventado: no pongas claves ni datos reales de tu banco.</p><div class="cab"><h1>FinAI</h1><button class="b i" id="modo" aria-pressed="false">Letra grande</button></div>
+<section id="prac"></section>
+<main id="todo" hidden>
+ <section class="t v"><div class="fila"><span id="h-t">Para hoy</span><span class="et" id="h-e"></span></div><p class="g xl" id="h-g"></p><p class="n" id="h-d"></p>
+  <form id="fq"><label for="q">¿Puedo gastar…?</label><div class="pq"><span aria-hidden="true">S/</span><input id="q" inputmode="decimal" placeholder="50" autocomplete="off" maxlength="9" enterkeyhint="go"><button class="b">Ver</button></div><div class="ch" id="ch"></div></form>
+  <div id="resp" role="status" hidden></div></section>
+ <section class="t a" id="pide" hidden></section>
+ <section class="t s" id="auto"></section>
+ <section class="t"><h2>¿Qué pasó con tu plata?</h2><div class="op" id="acc"></div></section>
+ <section class="t"><h2>Lo que tienes</h2><dl id="tengo"></dl><div id="otros"></div></section>
+ <section class="t"><h2>Tus pagos fijos</h2><div id="fijos"></div></section>
+ <section class="t"><details><summary>Lo que anotaste</summary><div id="movs"></div></details></section>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><div id="dc"></div></dialog><div id="msg" role="status" hidden></div>
+<script>
+// Ingresos que cambian: cuánto se puede gastar con la plata que ya hay. No adivina cuándo ni cuánto entrará.
+// Todo en céntimos. Cada función devuelve un estado nuevo y no toca el que recibe.
+const VAR = (() => {
+  const DIAS = 30, ms = f => Date.UTC(+f.slice(0, 4), f.slice(5, 7) - 1, +f.slice(8, 10)), suma = (f, n) => new Date(ms(f) + n * 864e5).toISOString().slice(0, 10), entre = (a, b) => Math.round((ms(b) - ms(a)) / 864e5);
+  const copia = S => JSON.parse(JSON.stringify(S)), entero = c => Math.floor(Math.max(c, 0) / 100) * 100;
+  const plata = (c, que) => { if (!Number.isSafeInteger(c) || c <= 0 || c > 1e10) throw Error(que || "Escribe el monto así: 25.50"); return c; };
+
+  // `negocio`: lo que hay en la cuenta o en la mano y no es de la casa. `aparte`: entró y falta aclarar qué es. Ninguno se ofrece para gastar.
+  function nuevo({ hoy, banco, efectivo, necesario, pagos, mezcla, negocio }) {
+    if (!(necesario > 0)) throw Error("Escribe cuánto necesitas al mes");
+    const total = banco + efectivo, sabe = mezcla === "no" || negocio != null;
+    if (sabe && (negocio || 0) > total) throw Error("Eso es más de lo que tienes. Revisa el monto.");
+    return { hoy, banco, efectivo, necesario, pagos: (pagos || []).map(p => ({ ...p, desde: p.desde || hoy })), negocio: mezcla === "no" ? 0 : negocio || 0, mezcla: mezcla || "no", dudoso: !sabe, aparte: 0, separado: 0,
+      vistoBanco: hoy, vistoEfe: hoy, sacado: false, gasto: { f: hoy, c: 0 }, mov: [] };
+  }
+  // Cada vencimiento sin pagar hasta esa fecha, también los que ya pasaron.
+  function vencen(S, hasta) {
+    const r = [];
+    S.pagos.forEach((p, i) => { for (let f = p.pagado ? suma(p.pagado, 1) : p.desde; f <= hasta; f = suma(f, 1)) { const fin = new Date(Date.UTC(+f.slice(0, 4), +f.slice(5, 7), 0)).getUTCDate(); if (+f.slice(8, 10) === Math.min(p.dia, fin)) r.push({ i, nombre: p.nombre, c: p.c, f }); } });
+    return r.sort((a, b) => a.f < b.f ? -1 : 1);
+  }
+  const gastado = S => S.gasto.f === S.hoy ? S.gasto.c : 0, alDia = S => Math.ceil(S.necesario / DIAS / 100) * 100;
+  const mia = S => S.banco + S.efectivo - S.negocio - S.aparte - S.separado;
+  // Día por día: lo necesario y los pagos en su fecha, sin contar plata que todavía no llega.
+  function alcanza(S, menos = 0) {
+    const v = vencen(S, suma(S.hoy, 365)); let m = mia(S) - menos, n = 0;
+    for (; n < 365; n++) { const f = suma(S.hoy, n), pide = (n ? alDia(S) : Math.max(alDia(S) - gastado(S), 0)) + v.reduce((s, x) => s + (x.f === f || (!n && x.f < f) ? x.c : 0), 0); if (m < pide) break; m -= pide; }
+    return n;
+  }
+  // Si se corta justo porque ese día vence un pago, cuál es.
+  function traba(S, n) { const v = vencen(S, suma(S.hoy, n)).filter(x => x.f === suma(S.hoy, n) || (!n && x.f < S.hoy)); return v.length ? v[0] : null; }
+  function cuentas(S) {
+    if (S.dudoso && S.mezcla === "todo") return { falta: "negocio" };
+    const pagos = vencen(S, suma(S.hoy, DIAS - 1)), fijos = pagos.reduce((s, x) => s + x.c, 0), libre = mia(S) - fijos, g = gastado(S), nec = alDia(S), base = entero((libre + g) / DIAS), porComer = Math.max(nec - g, 0);
+    const motivos = [];
+    if (S.dudoso) motivos.push("Hay plata de tu negocio y no sabemos cuánta. Puede que tengas menos.");
+    if (S.aparte) motivos.push("Hay plata por aclarar. No la contamos.");
+    if (tocaEfectivo(S)) motivos.push("Dinos cuánto efectivo te queda.");
+    if (entre(S.vistoBanco, S.hoy) > 3) motivos.push("Actualiza cuánto tienes en el banco.");
+    return { total: S.banco + S.efectivo, pagos, fijos, libre, gastado: g, nec, base, queda: entero(Math.min(base - g, libre)), margen: Math.max(base - nec, 0), extra: entero(libre - porComer - nec * (DIAS - 1)), dias: alcanza(S), traba: traba(S, alcanza(S)), motivos };
+  }
+  // ¿Puedo gastar esto? Se supone que es aparte de lo necesario de hoy. Sí: quedan 30 días de lo necesario. Necesario: solo si es comida o algo así, aunque el mes venga flojo.
+  function puedo(S, c) {
+    plata(c); const k = cuentas(S); if (k.falta) return { respuesta: "falta" };
+    const quedan = Math.max(k.nec - k.gastado, 0), luego = entero((k.libre - quedan - c) / (DIAS - 1)), r = { luego, antes: k.base, nec: k.nec, dias: alcanza(S, c), ahora: k.dias, maximo: k.extra, basico: Math.max(k.queda, Math.min(quedan, entero(k.libre))) };
+    if (c <= k.extra) return { respuesta: "si", ...r };
+    if (c <= r.basico) return { respuesta: "necesario", ...r };
+    return { respuesta: "no", falta: Math.max(c - k.libre, 0), ...r };
+  }
+  const anota = (R, t, c, d) => { R.mov.unshift({ f: R.hoy, t, c, ...d }); R.mov = R.mov.slice(0, 60); };
+  // `mia`: de una venta, cuánto es para la casa. Lo demás sigue siendo del negocio.
+  function recibe(R, c, origen, para) {
+    if (!["trabajo", "fijo", "devuelto", "negocio", "otro"].includes(origen)) throw Error("Elige de dónde viene");
+    if (origen === "negocio") { if (!(para >= 0 && para <= c)) throw Error("Lo de tu casa no puede ser más que lo que entró"); R.negocio += c - para; if (R.mezcla === "no") R.mezcla = "si"; }
+    if (origen === "otro") R.aparte += c;
+  }
+  function entra(S, { c, donde, origen, para = 0 }) {
+    plata(c); const R = copia(S); recibe(R, c, origen, para); R[donde] += c; anota(R, "entra", c, { donde, origen, para: origen === "negocio" ? para : origen === "otro" ? 0 : c });
+    return R;
+  }
+  // Se propone guardar solo si ya están cubiertos 30 días. En un mes flojo no se pide nada.
+  function sugiere(S, c, origen) { const k = cuentas(S); return ["trabajo", "fijo"].includes(origen) && !k.falta && !S.dudoso ? Math.max(Math.floor(Math.min(c / 10, k.extra) / 500) * 500, 0) : 0; }
+  function separa(S, c) { plata(c); if (c > mia(S)) throw Error("No tienes tanto para separar"); const R = copia(S); R.separado += c; anota(R, "separa", c); return R; }
+  function usa(S, de, c) { plata(c); if (c > S[de]) throw Error("Ahí no hay tanto"); const R = copia(S); R[de] -= c; anota(R, "usa", c, { de }); return R; }
+  // Sacar plata no es gastarla: pasa del banco a la mano.
+  function retira(S, c) { plata(c); if (c > S.banco) throw Error("En el banco no hay tanto"); const R = copia(S); R.banco -= c; R.efectivo += c; R.sacado = true; anota(R, "retiro", c); return R; }
+  function gasta(S, { c, donde, negocio = false }) {
+    plata(c); if (c > S[donde]) throw Error(donde === "banco" ? "En el banco no hay tanto" : "No tienes tanto efectivo"); const R = copia(S); R[donde] -= c;
+    if (negocio) R.negocio = Math.max(R.negocio - c, 0); else R.gasto = { f: R.hoy, c: gastado(R) + c };
+    anota(R, "gasto", c, { donde, negocio }); return R;
+  }
+  function pagaFijo(S, i, f, donde) {
+    const p = S.pagos[i]; if (!p || (p.pagado && p.pagado >= f)) return S;
+    if (p.c > S[donde]) throw Error(donde === "banco" ? "En el banco no hay tanto" : "No tienes tanto efectivo");
+    const R = copia(S); R[donde] -= p.c; R.pagos[i].pagado = f; anota(R, "fijo", p.c, { nombre: p.nombre }); return R;
+  }
+  // Lo que hay de verdad contra lo que debería haber. Si falta, es un gasto estimado, nunca una compra con nombre. Si sobra, primero se pregunta de dónde vino.
+  function ajusta(S, donde, hay, llego, negocio = false) {
+    if (!Number.isSafeInteger(hay) || hay < 0) throw Error("Escribe cuánto tienes. Si no tienes nada, escribe 0");
+    const espera = S[donde] + (llego ? plata(llego.c) : 0);
+    if (hay > espera) return { sobra: hay - espera };
+    const R = llego ? entra(S, { ...llego, donde }) : copia(S), falta = espera - hay; R[donde] = hay; R[donde === "banco" ? "vistoBanco" : "vistoEfe"] = R.hoy; if (donde === "efectivo") R.sacado = false;
+    if (falta) { if (negocio) R.negocio = Math.max(R.negocio - falta, 0); anota(R, "estimado", falta, { donde, negocio }); }
+    return { estado: R, falta };
+  }
+  function tocaEfectivo(S) { const d = entre(S.vistoEfe, S.hoy); return d >= 7 || (S.sacado && d >= 3); }
+  const pasan = (S, n) => ({ ...copia(S), hoy: suma(S.hoy, n) });
+  return { nuevo, cuentas, puedo, entra, sugiere, separa, usa, retira, gasta, pagaFijo, ajusta, tocaEfectivo, pasan, vencen, alcanza, suma, entre };
+})();
+</script>
+<script>
+// Práctica para quien no tiene sueldo fijo. Datos inventados: nada sale de este celular.
+(() => {
+const $ = i => document.getElementById(i), el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
+const bt = (x, c, f) => { const b = el("button", x, c); b.type = "button"; b.onclick = f; return b; };
+const R = c => (c < 0 ? "−" : "") + "S/ " + (Math.abs(c) / 100).toLocaleString("en-US", { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 });
+const cen = (t, cero) => { const s = String(t).trim().replace(/^S\/\.?\s*/i, "").replace(/^(\d+),(\d{1,2})$/, "$1.$2"); if (!/^(\d{1,3}(,\d{3})+|\d{1,7})(\.\d{1,2})?$/.test(s)) throw Error("Escribe solo el número. Por ejemplo: 50"); const c = Math.round(+s.replace(/,/g, "") * 100); if (!c && !cero) throw Error("Escribe un monto mayor que cero"); return c; };
+const MES = "enero febrero marzo abril mayo junio julio agosto setiembre octubre noviembre diciembre".split(" "), dia = f => `${+f.slice(8, 10)} de ${MES[+f.slice(5, 7) - 1]}`, hoyR = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const LS = "practica.variable"; let E = null; try { E = JSON.parse(localStorage.getItem(LS)); } catch {} if (!E || Date.now() - E.t > 6048e5) E = { S: null, G: { n: 0, r: [], t: 0 } };
+const guarda = () => { E.t = Date.now(); try { localStorage.setItem(LS, JSON.stringify(E)); } catch {} };
+let tm; const msg = t => { const m = $("msg"); m.textContent = t; m.hidden = false; clearTimeout(tm); tm = setTimeout(() => m.hidden = true, 4000); };
+const modo = v => { document.documentElement.classList.toggle("simple", v); $("modo").setAttribute("aria-pressed", v); $("modo").textContent = v ? "Letra normal" : "Letra grande"; };
+try { modo(localStorage.p_modo === "simple"); } catch {} $("modo").onclick = () => { const v = !document.documentElement.classList.contains("simple"); modo(v); try { localStorage.p_modo = v ? "simple" : ""; } catch {} };
+const pon = S => { E.S = S; guarda(); pinta(); revisa(); };
+
+// ---- ventanas: una pregunta por pantalla
+const cierra = () => $("dlg").close();
+function abre(t, ...h) { $("dt").textContent = t; $("dc").replaceChildren(...h); if (!$("dlg").open) $("dlg").showModal(); $("dlg").scrollTop = 0; const i = $("dc").querySelector("input"); if (i) i.focus(); else $("dt").focus(); }
+$("dt").tabIndex = -1;
+const campo = (t, x) => { const l = el("label", t), i = el("input"); Object.assign(i, { autocomplete: "off", inputMode: "decimal" }, x); l.append(i); return [l, i]; };
+function forma(boton, si, ...h) { const f = el("form"), e = el("p", "", "err"); e.setAttribute("role", "alert"); f.append(...h, e, el("button", boton, "b p")); f.noValidate = true; f.onsubmit = ev => { ev.preventDefault(); e.textContent = ""; try { si(); } catch (x) { e.textContent = x.message; } }; return f; }
+const elige = (t, ops, si, ...h) => { const o = el("div", null, "op"); ops.forEach(([k, a, b]) => { const x = bt("", "", () => si(k)); x.append(el("strong", a)); if (b) x.append(el("span", b, "n")); o.append(x); }); abre(t, ...h, o, bt("Cancelar", "l", cierra)); };
+const pista = t => el("p", "Para practicar: " + t + ".", "pista"), N = t => el("p", t, "n");
+const MONTO = { className: "gr", placeholder: "0", maxLength: 10 };
+const DONDE = [["banco", "En el banco o por Yape"], ["efectivo", "En efectivo"]];
+
+// ---- las primeras preguntas
+function empieza() {
+  const X = { pagos: [] };
+  const plata = (t, n, p, k, sigue, cero) => { const [l, i] = campo("Monto en soles", MONTO); abre(t, pista(p), ...(n ? [N(n)] : []), forma("Seguir", () => { X[k] = cen(i.value, cero); sigue(); }, l)); };
+  const banco = () => plata("¿Cuánto tienes en el banco?", "Si no tienes nada, escribe 0.", "escribe 900", "banco", efectivo, true);
+  const efectivo = () => plata("¿Cuánto tienes en efectivo?", "En tu cartera o en casa. Un aproximado está bien.", "escribe 300", "efectivo", necesario, true);
+  const necesario = () => plata("¿Cuánto necesitas al mes para lo necesario?", "Comida, transporte y salud. Sin contar tus pagos fijos: van en la siguiente pregunta.", "escribe 750", "necesario", fijos);
+  const fijos = () => pago(X, "¿Tienes pagos fijos?", `escribe Alquiler, 300, día ${Math.min(+VAR.suma(hoyR(), 15).slice(8), 28)}`, negocio);
+  const negocio = () => elige("¿En lo que tienes hay plata de tu negocio?", [["no", "No, todo es mío"], ["si", "Sí, está mezclada"], ["todo", "Casi todo es del negocio"]], k => { X.mezcla = k; k === "no" ? fin() : cuanto(); }, pista("toca «No, todo es mío»"), N("Las ventas no son ganancia: una parte es para reponer."));
+  const cuanto = () => { const [l, i] = campo("Del negocio, más o menos", MONTO); abre("¿Cuánto es del negocio?", N(`En total tienes ${R(X.banco + X.efectivo)}.`), forma("Seguir", () => { X.negocio = cen(i.value, true); fin(); }, l), bt("No sé", "l", () => { X.negocio = null; fin(); })); };
+  const fin = () => { try { const S = VAR.nuevo({ ...X, hoy: hoyR() }); cierra(); E.G = { n: 1, r: [], t: Date.now() }; pon(S); guia(); scrollTo(0, 0); } catch (e) { msg(e.message); } };
+  banco();
+}
+function pago(X, t, p, sigue) {
+  const [a, n] = campo("¿Qué pagas?", { inputMode: "text", maxLength: 40, placeholder: "Alquiler" }), [b, m] = campo("Monto", { placeholder: "0" }), [c, d] = campo("Día del mes", { inputMode: "numeric", maxLength: 2, placeholder: "5" }), ya = X.pagos.length ? [N("Anotado: " + X.pagos.map(x => `${x.nombre}, ${R(x.c)}`).join("; "))] : [];
+  abre(t, ...(p && !X.pagos.length ? [pista(p)] : []), ...ya, forma("Agregar", () => { const q = n.value.trim(), k = +d.value; if (!q) throw Error("Escribe qué pagas"); const z = cen(m.value); if (!Number.isInteger(k) || k < 1 || k > 31) throw Error("El día va del 1 al 31"); X.pagos.push({ nombre: q, c: z, dia: k }); pago(X, "¿Tienes otro pago fijo?", p, sigue); }, a, b, c), bt(X.pagos.length ? "No, seguir" : "No tengo", "b", sigue));
+}
+
+// ---- lo que pasa con la plata
+const ORIGEN = [["trabajo", "Me pagaron un trabajo", "Es todo tuyo"], ["negocio", "Es de una venta", "Una parte es para reponer"], ["fijo", "Pensión u otro ingreso fijo"], ["devuelto", "Me devolvieron plata"], ["otro", "Préstamo, o no sé", "No lo contamos hasta aclararlo"]];
+// Pregunta de dónde vino y, si es una venta, cuánto es para la casa.
+function deDonde(c, si) { elige("¿De dónde viene?", ORIGEN, k => { if (k !== "negocio") return si({ c, origen: k }); const [l, i] = campo("Para tu casa", MONTO); abre(`De ${R(c)}, ¿cuánto es para tu casa?`, N("Lo demás queda como plata de tu negocio. Si aún no sabes, escribe 0."), forma("Guardar", () => { const para = cen(i.value, true); if (para > c) throw Error("No puede ser más que lo que entró"); si({ c, origen: k, para }); }, l)); }, N(`Te entraron ${R(c)}.`)); }
+function entro() { const [l, i] = campo("¿Cuánto te entró?", MONTO); abre("Me entró dinero", forma("Seguir", () => { const c = cen(i.value); elige("¿Dónde lo recibiste?", DONDE, d => deDonde(c, x => { try { listoEntro(VAR.entra(E.S, { ...x, donde: d }), x); } catch (e) { msg(e.message); } })); }, l), bt("Cancelar", "l", cierra)); }
+function listoEntro(S, x) {
+  const s = VAR.sugiere(S, x.c, x.origen), k = VAR.cuentas(S); pon(S);
+  if (!s) { cierra(); return msg(x.origen === "otro" ? "Anotado. No lo contamos hasta que lo aclares" : x.origen === "negocio" ? `Anotado. Para tu casa: ${R(x.para)}` : "Anotado"); }
+  abre("¿Guardamos una parte?", el("p", `Ya tienes cubiertos 30 días. De los ${R(x.c)} puedes guardar ${R(s)} para un mes flojo.`), el("br"), bt(`Guardar ${R(s)}`, "b p", () => { pon(VAR.separa(E.S, s)); cierra(); msg(`Guardaste ${R(s)}`); }), el("p", " "), bt("Ahora no", "b", cierra));
+}
+function retire() { const [l, i] = campo("¿Cuánto retiraste?", MONTO); abre("Retiré del cajero", N("En la app de verdad esto se anota solo, con el aviso de tu banco."), forma("Guardar", () => { const c = cen(i.value); pon(VAR.retira(E.S, c)); cierra(); msg(`Listo. Tienes ${R(c)} más en la mano y ${R(c)} menos en el banco`); }, l), bt("Cancelar", "l", cierra)); }
+function gaste(c0) {
+  const sigue = c => elige("¿Cómo pagaste?", [["banco", "Con tarjeta o Yape"], ["efectivo", "En efectivo"]], d => { const ya = neg => { try { pon(VAR.gasta(E.S, { c, donde: d, negocio: neg })); cierra(); $("q").value = ""; $("resp").hidden = true; msg(neg ? "Anotado como gasto del negocio" : "Anotado"); } catch (e) { msg(e.message); } }; E.S.mezcla === "no" || c0 ? ya(false) : elige("¿Para qué fue?", [["", "Para mi casa"], ["1", "Para mi negocio", "Mercadería, pasajes del trabajo"]], k => ya(!!k)); });
+  if (c0) return sigue(c0);
+  const [l, i] = campo("¿Cuánto gastaste?", MONTO); abre("Gasté", N("No hace falta anotar cada compra en efectivo. Basta con decir cada pocos días cuánto te queda."), forma("Seguir", () => sigue(cen(i.value)), l), bt("Cancelar", "l", cierra));
+}
+function cuenta(donde) {
+  const ef = donde === "efectivo", [l, i] = campo(ef ? "Efectivo que tienes" : "Saldo del banco", MONTO);
+  const cierraCon = (hay, llego, neg) => { const r = VAR.ajusta(E.S, donde, hay, llego, neg); if (r.sobra) return r; pon(r.estado); cierra(); msg(r.falta ? `Listo. Se fueron ${R(r.falta)}${ef ? " en efectivo" : ""}` : "Listo. Todo cuadra"); return r; };
+  const termina = (hay, llego) => { const falta = E.S[donde] + (llego ? llego.c : 0) - hay, z = n => { try { cierraCon(hay, llego, n); } catch (e) { msg(e.message); } }; E.S.mezcla !== "no" && falta > 0 || llego && llego.origen === "negocio" && falta > 0 ? elige(`Se fueron ${R(falta)}. ¿En qué?`, [["", "En mi casa, o no sé"], ["1", "En mi negocio"]], k => z(!!k)) : z(false); };
+  const llega = hay => { const min = Math.max(hay - E.S[donde], 0), [m, j] = campo("¿Cuánto recibiste?", MONTO); abre("¿Cuánto recibiste?", ...(min ? [N(`Tienes ${R(min)} más de lo que esperábamos. Recibiste eso o más.`)] : []), forma("Seguir", () => { const c = cen(j.value); if (c < min) throw Error(`Con eso no llega: faltan ${R(min - c)} por explicar`); deDonde(c, x => termina(hay, x)); }, m)); if (min) j.value = (min / 100).toFixed(min % 100 ? 2 : 0); };
+  abre(ef ? "¿Cuánto efectivo tienes ahora?" : "¿Cuánto tienes en el banco?", N(ef ? "Cuenta lo que tienes en la mano. Un aproximado está bien." : "Mira el saldo en la app de tu banco."), forma("Guardar", () => { const hay = cen(i.value, true), d = hay - E.S[donde]; if (d > 0) return llega(hay); if (!d) return void cierraCon(hay); if (!ef) return termina(hay); elige("¿Recibiste dinero en la mano?", [["", "No"], ["1", "Sí"]], k => k ? llega(hay) : termina(hay), N(`Desde el ${dia(E.S.vistoEfe)}. Lo preguntamos para no darlo por gastado.`)); }, l), bt("Cancelar", "l", cierra));
+}
+function usar(de) { const t = E.S[de], [l, i] = campo("¿Cuánto pasa a tu casa?", MONTO); abre({ negocio: "Plata de tu negocio", aparte: "Plata por aclarar", separado: "Lo que guardaste" }[de], N(`Hay ${R(t)}. Lo que pases se podrá gastar en tu casa.`), forma("Pasar a mi casa", () => { pon(VAR.usa(E.S, de, cen(i.value))); cierra(); msg("Listo"); }, l), bt("Cancelar", "l", cierra)); }
+
+// ---- pantalla
+const fila = (d, a, b, c) => d.append(el("dt", a, c), el("dd", b, "num" + (c ? " " + c : "")));
+const nDias = n => n >= 365 ? "más de un año" : n === 1 ? "1 día" : `unos ${n} días`;
+function pinta() {
+  const S = E.S; $("todo").hidden = !S; if (!S) return; const k = VAR.cuentas(S), mot = k.motivos || [];
+  $("h-e").textContent = k.falta || mot.length ? "Aproximado" : "Con lo que anotaste"; $("fq").hidden = !!k.falta;
+  if (k.falta) { $("h-t").textContent = "Para hoy"; $("h-g").textContent = "—"; $("h-d").textContent = "Todavía no sabemos cuánto de esa plata es tuya. Sin eso no te damos un número."; $("auto").hidden = true; }
+  else {
+    const nec = Math.min(Math.max(k.nec - k.gastado, 0), k.queda), libre = k.queda - nec, g = k.gastado ? `Hoy ya gastaste ${R(k.gastado)}. ` : "";
+    $("h-t").textContent = S.dudoso ? "Para hoy, como máximo" : "Para hoy"; $("h-g").textContent = R(k.queda);
+    $("h-d").textContent = k.libre < 0 ? `Te faltan ${R(-k.libre)} para tus pagos de los próximos 30 días, que suman ${R(k.fijos)}.` : g + (k.base < k.nec ? !k.libre ? "Anota cuando te entre dinero." : `Con eso te duraría 30 días, pero sueles necesitar ${R(k.nec)} al día. Primero comida y salud.` : k.queda ? `${nec ? `${R(nec)} son para lo necesario` : "Lo necesario de hoy ya está"} y ${R(libre)} ${libre === 100 ? "queda libre" : "quedan libres"}.` : "Ya usaste lo de hoy.");
+    const de = el("details"); de.append(el("summary", "¿Qué significa?"), el("p", `Con lo que tienes puedes pagar lo necesario (${R(k.nec)} al día) y tus pagos fijos durante ese tiempo. No contamos plata que aún no te llega. Si te entra más, sube.`, "n"));
+    $("auto").hidden = false; $("auto").replaceChildren(el("p", k.dias ? "Te alcanza para" : "Hoy falta plata"), el("p", k.dias ? nDias(k.dias) : k.fijos ? "Mira qué pago puede esperar" : "Anota cuando te entre dinero", "g m"), ...(k.traba && k.dias && k.dias < 365 ? [el("p", `El ${dia(k.traba.f)} vence ${k.traba.nombre}: ${R(k.traba.c)}.`)] : []), de);
+  }
+  const d = $("tengo"); d.replaceChildren(); fila(d, "En el banco", R(S.banco)); fila(d, "En efectivo", R(S.efectivo));
+  if (!k.falta) { if (k.fijos) fila(d, "Pagos de los próximos 30 días", R(-k.fijos)); for (const [a, t] of [["negocio", "Plata de tu negocio"], ["aparte", "Plata por aclarar"], ["separado", "Guardado para un mes flojo"]]) if (S[a]) fila(d, t, R(-S[a])); fila(d, "Para 30 días", R(k.libre), "tot"); }
+  $("otros").replaceChildren(bt("Actualizar mi saldo del banco", "l", () => cuenta("banco")), ...[["negocio", "Pasar plata del negocio a mi casa"], ["aparte", "Aclarar: esa plata es mía"], ["separado", "Usar lo que guardé"]].filter(x => S[x[0]]).flatMap(x => [el("br"), bt(x[1], "l", () => usar(x[0]))]));
+  const toca = VAR.tocaEfectivo(S), p = $("pide"); p.hidden = !toca && !mot.length; p.replaceChildren(...(toca ? [el("h2", "¿Cuánto efectivo te queda?"), N(`La última vez fue el ${dia(S.vistoEfe)}.`), el("br"), bt("Decir cuánto tengo", "b p", () => cuenta("efectivo"))] : mot.map(x => el("p", x))));
+  $("acc").replaceChildren(...[["Me entró dinero", entro], ["Gasté", () => gaste()], ["Retiré del cajero", retire], ["Contar mi efectivo", () => cuenta("efectivo")]].map(([t, f]) => { const b = bt("", "", f); b.append(el("strong", t)); return b; }));
+  const ve = VAR.vencen(S, VAR.suma(S.hoy, 29)), fj = $("fijos"); fj.replaceChildren(...(ve.length ? ve : []).map(x => { const m = el("div", null, "mv"), t = el("div"); t.append(el("strong", x.nombre), el("span", (x.f < S.hoy ? "Venció el " : "Vence el ") + dia(x.f), "n"), el("br"), bt("Ya lo pagué", "b i", () => elige(`¿Cómo pagaste ${x.nombre}?`, [["banco", "Con tarjeta o Yape"], ["efectivo", "En efectivo"]], w => { try { pon(VAR.pagaFijo(E.S, x.i, x.f, w)); cierra(); msg("Listo. Ya estaba separado: lo de hoy no cambia"); } catch (e) { msg(e.message); } }))); m.append(t, el("span", R(x.c), "num")); return m; }), ...(ve.length ? [] : [N("No tienes pagos en los próximos 30 días.")]), bt("Agregar un pago fijo", "l", () => { const X = { pagos: [] }; pago(X, "Agregar un pago fijo", "", () => { const S2 = JSON.parse(JSON.stringify(E.S)); S2.pagos.push(...X.pagos.map(y => ({ ...y, desde: S2.hoy }))); cierra(); if (X.pagos.length) pon(S2); }); }));
+  const T = { entra: m => m.origen === "negocio" ? `Venta (${R(m.para)} para tu casa)` : "Te entró dinero", retiro: () => "Retiro del cajero: no es gasto", gasto: m => m.negocio ? "Gasto del negocio" : "Gasto", fijo: m => m.nombre, estimado: m => `Gasto estimado ${m.donde === "efectivo" ? "en efectivo" : "del banco"}`, separa: () => "Guardaste", usa: () => "Pasaste a tu casa" };
+  $("movs").replaceChildren(...(S.mov.length ? S.mov.map(m => { const r = el("div", null, "mv"), t = el("div"); t.append(el("strong", T[m.t](m)), el("span", dia(m.f), "n")); r.append(t, el("span", ({ entra: "+", gasto: "−", fijo: "−", estimado: "−" }[m.t] || "") + R(m.c), "num" + (m.t === "entra" ? " mas" : ""))); return r; }) : [N("Todavía nada.")]));
+  if ($("q").value) pregunta();
+}
+function pregunta() {
+  const r = $("resp"), v = $("q").value.trim(); if (!v) { r.hidden = true; return; } let t, d, c = 0, x = { respuesta: "falta" };
+  try { c = cen(v); x = VAR.puedo(E.S, c); } catch (e) { t = "Revisa el monto"; d = e.message; }
+  if (x.respuesta === "si") { t = "Sí puedes"; d = `Aparte de lo necesario. ${x.luego < x.antes ? `Los demás días tendrías hasta ${R(x.luego)}, no ${R(x.antes)}. ` : ""}Te alcanzaría para ${nDias(x.dias)}.`; }
+  if (x.respuesta === "necesario") { t = "Solo si es necesario"; d = `Si es comida, transporte o salud, sí: gastando solo en eso te alcanza para ${nDias(x.ahora)}. Para un gusto, ` + (x.maximo ? `como máximo ${R(x.maximo)}.` : "mejor no."); }
+  if (x.respuesta === "no") { t = x.falta ? "No te alcanza" : "Mejor no"; d = (x.falta ? `Te faltarían ${R(x.falta)}: lo demás es para tus pagos.` : `Te quedarían ${R(x.luego)} al día y lo necesario te cuesta ${R(x.nec)}.`) + (x.maximo ? ` Lo más que podrías gastar hoy es ${R(x.maximo)}.` : x.basico ? ` Hoy no pases de ${R(x.basico)}, y solo en lo necesario.` : ""); }
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS("http://www.w3.org/2000/svg", "path"), z = el("div"), b = el("div", null, "mk"), w = el("div", null, "cam"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); p.setAttribute("d", { si: "M5 13l4 4L19 7", no: "M6 6l12 12M18 6L6 18" }[x.respuesta] || "M12 6v8M12 18h.01"); s.append(p); z.append(el("strong", t), el("span", d));
+  r.className = "re " + (x.respuesta === "necesario" ? "ajusta" : x.respuesta); r.replaceChildren(s, z); if (x.respuesta !== "falta") { b.append(bt("No lo gasto", "", () => { $("q").value = ""; r.hidden = true; }), bt("Ya lo gasté", "", () => gaste(c))); w.append(b); r.append(w); E.G.pregunto = c; revisa(); } r.hidden = false;
+}
+let tq; $("q").oninput = () => { clearTimeout(tq); tq = setTimeout(pregunta, 400); }; $("fq").onsubmit = e => { e.preventDefault(); clearTimeout(tq); $("q").blur(); pregunta(); };
+$("ch").append(...[20, 50, 100].map(n => bt("S/ " + n, "", () => { $("q").value = n; pregunta(); })));
+
+// ---- guía: tareas que se marcan solas, preguntas y un resultado que la persona decide si envía
+const ult = () => E.S && E.S.mov[0] || {}, T = [
+  ["Mira cuánto puedes gastar hoy.", "Mira también para cuántos días te alcanza.", null],
+  ["Retiraste 200 soles del cajero. Anótalo.", "Mira si cambia el monto de hoy.", () => ult().t === "retiro"],
+  ["Te yapearon 200 soles por un trabajo. Anótalo.", "Te puede proponer guardar una parte. Tú decides.", () => E.S.mov.some(m => m.t === "entra" && m.origen === "trabajo")],
+  ["Vendiste algo en 500 soles por Yape. Solo 150 son para tu casa. Anótalo.", "Lo demás es para reponer mercadería.", () => E.S.mov.some(m => m.t === "entra" && m.origen === "negocio")],
+  ["Pregunta si puedes gastar 100 soles.", "Está debajo del monto de hoy.", () => E.G.pregunto === 10000],
+  ["Pasaron 3 días. Te quedan 370 soles en la mano y nadie te pagó en efectivo. Anótalo.", "No hace falta decir en qué los gastaste.", () => E.S.mov.some(m => m.t === "estimado" && m.donde === "efectivo")]];
+const P = [["Retiraste 200 soles del cajero. ¿Ya los gastaste?", ["Sí", "No, solo pasaron a mi mano", "No sé"], 1], ["Vendiste 500 y 350 son para mercadería. ¿Cuánto es para tu casa?", ["500", "350", "150"], 2], ["«Te alcanza para unos 20 días», ¿qué quiere decir?", ["Que te pagan en 20 días", "Que con lo que tienes cubres lo necesario unos 20 días", "No sé"], 1],
+  ["Decir cuánto efectivo te queda cada 3 a 7 días, ¿te cansaría?", ["No", "Un poco", "Sí"]], ["¿Qué tan fácil fue?", ["Fácil", "Más o menos", "Difícil"]], ["¿La usarías con tus datos?", ["Sí", "Tal vez", "No"]]];
+const caja = $("prac"), G = () => E.G, seg = n => n < 60 ? n + " s" : `${Math.floor(n / 60)} min ${n % 60} s`;
+const sig = r => { const g = G(); if (Date.now() - g.t < 500) return; g.r.push([r, Math.round((Date.now() - g.t) / 1000)]); g.n++; g.t = Date.now(); if (g.n === 5) g.pregunto = 0; if (g.n === 6) E.S = VAR.pasan(E.S, 3); guarda(); pinta(); guia(); scrollTo(0, 0); };
+function revisa() { const g = G(), t = T[g.n - 1]; if (t && t[2] && t[2]() && g.ok !== g.n) { g.ok = g.n; guarda(); guia(); if (g.n === 5) { if (!$("resp").querySelector(".b")) $("resp").lastChild.append(bt("Seguir con la práctica", "b p", () => sig("Lo hizo"))); } else caja.scrollIntoView({ block: "center" }); } }
+const texto = () => ["Práctica de FinAI: ingresos que cambian", "Letra " + (document.documentElement.classList.contains("simple") ? "grande" : "normal"), "", "Tareas:", ...T.map((t, i) => `- ${t[0]} ${G().r[i][0]}, ${seg(G().r[i][1])}`), "", ...P.map((p, i) => { const x = G().r[T.length + i][0]; return `${p[0]} ${x}${p[2] == null ? "" : p[1][p[2]] === x ? " (bien)" : " (por explicar mejor)"}`; }), ...(G().nota ? ["", "Lo que más confundió: " + G().nota] : [])].join("\n");
+function guia() {
+  const g = G(), mk = (...b) => { const d = el("div", null, "mk"); d.append(...b); return d; }, otra = bt("Empezar de nuevo", "l", () => { if (confirm("¿Empezar la práctica de nuevo?")) { try { localStorage.removeItem(LS); } catch {} location.reload(); } });
+  if (!E.S) caja.replaceChildren(el("h2", "Practica: trabajo por mi cuenta"), el("p", "Imagina que trabajas por tu cuenta: unos días te pagan y otros no. Tienes 900 soles en el banco y 300 en efectivo. En cada pregunta te diremos qué escribir."), bt("Empezar", "b p", empieza), el("p", "Toma unos 7 minutos. No es un examen: probamos la app, no a ti.", "n"), (() => { const a = el("a", "Tengo sueldo fijo", "l"); a.href = "./index.html#fijo"; return a; })());
+  else if (g.n <= T.length) { const t = T[g.n - 1], ya = g.ok === g.n; caja.replaceChildren(el("p", `Tarea ${g.n} de ${T.length}`, "n"), el("h2", ya ? "¡Bien! Ya está" : t[0]), el("p", ya ? "Mira qué cambió en la pantalla." : t[1], "n"), ya ? bt("Siguiente", "b p", () => sig("Lo hizo")) : mk(...(t[2] ? [] : [bt("Ya lo vi", "", () => sig("Lo hizo"))]), bt("No lo encuentro", "", () => sig("No lo encontró"))), otra); }
+  else if (g.n <= T.length + P.length) { const p = P[g.n - T.length - 1]; caja.replaceChildren(el("p", `Pregunta ${g.n - T.length} de ${P.length}`, "n"), el("h2", p[0]), mk(...p[1].map(o => bt(o, "", () => sig(o)))), otra); }
+  else {
+    const l = el("label", "¿Qué te confundió más? Puedes dejarlo vacío."), i = el("textarea"), a = el("a", "Enviar por WhatsApp", "b p"), pre = el("pre"), de = el("details"), z = () => { pre.textContent = texto(); a.href = "https://wa.me/?text=" + encodeURIComponent(texto()); };
+    i.rows = 2; i.maxLength = 300; i.value = g.nota || ""; i.oninput = () => { g.nota = i.value.trim(); guarda(); z(); }; l.append(i); z(); a.target = "_blank"; a.rel = "noopener noreferrer"; de.append(el("summary", "Ver qué se envía"), pre);
+    caja.replaceChildren(el("h2", "¡Listo! Terminaste"), el("p", "Tú eliges a quién enviarlo. No lleva lo que anotaste."), l, a, de, bt("Seguir probando: pasan 3 días", "b", () => { pon(VAR.pasan(E.S, 3)); msg("Ahora es el " + dia(E.S.hoy)); }), otra);
+  }
+}
+window.PRUEBA = { estado: () => E };
+pinta(); guia();
+})();
+</script></body></html>
